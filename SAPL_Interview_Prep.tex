@@ -1,0 +1,1919 @@
+%============================================================
+%  SAPL SOFTWARE ENGINEER TRAINEE — FULL INTERVIEW PREP
+%  Prepared by: Senior Developer & Recruiter Perspective
+%  Company: Summit Alliance Port Limited (SAPL)
+%  Date: March 2026
+%============================================================
+
+\documentclass[10pt, a4paper]{article}
+
+% ── Packages ────────────────────────────────────────────────
+\usepackage[a4paper, top=1.2cm, bottom=1.2cm, left=1.2cm, right=1.2cm, includeheadfoot]{geometry}
+\setlength{\headheight}{14.5pt}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{listings}
+\usepackage{mdframed}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{multicol}
+\usepackage{tcolorbox}
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{parskip}
+\usepackage{microtype}
+
+% ── Colours ─────────────────────────────────────────────────
+\definecolor{saplblue}{RGB}{0, 70, 127}
+\definecolor{sapldark}{RGB}{20, 20, 50}
+\definecolor{saplgold}{RGB}{200, 155, 0}
+\definecolor{saplgreen}{RGB}{0, 120, 60}
+\definecolor{saplred}{RGB}{180, 30, 30}
+\definecolor{lightgray}{RGB}{245, 245, 245}
+\definecolor{answerblue}{RGB}{230, 240, 255}
+\definecolor{codebg}{RGB}{250, 250, 250}
+\definecolor{tipsyellow}{RGB}{255, 248, 220}
+
+% ── Section Formatting ──────────────────────────────────────
+\titleformat{\section}
+  {\Large\bfseries\color{saplblue}}
+  {\thesection}{1em}{}
+  [\color{saplblue}\titlerule]
+
+\titleformat{\subsection}
+  {\large\bfseries\color{sapldark}}
+  {\thesubsection}{1em}{}
+
+\titleformat{\subsubsection}
+  {\normalsize\bfseries\color{saplgreen}}
+  {\thesubsubsection}{1em}{}
+
+% ── Tighten title spacing ────────────────────────────────────
+\titlespacing*{\section}{0pt}{6pt}{3pt}
+\titlespacing*{\subsection}{0pt}{5pt}{2pt}
+\titlespacing*{\subsubsection}{0pt}{4pt}{1pt}
+
+% ── Tighten paragraph spacing ───────────────────────────────
+\setlength{\parskip}{3pt}
+
+% ── Header / Footer ─────────────────────────────────────────
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{\textcolor{saplblue}{\small SAPL Software Engineer Trainee Interview Prep}}
+\lhead{\textcolor{saplblue}{\small \leftmark}}
+\cfoot{\textcolor{gray}{\small Page \thepage}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+% ── Code Listing Style ──────────────────────────────────────
+\lstdefinestyle{phpstyle}{
+  language=PHP,
+  backgroundcolor=\color{codebg},
+  basicstyle=\small\ttfamily,
+  keywordstyle=\bfseries\color{saplblue},
+  stringstyle=\color{saplgreen},
+  commentstyle=\itshape\color{gray},
+  numbers=left,
+  numberstyle=\tiny\color{gray},
+  stepnumber=1,
+  numbersep=8pt,
+  frame=single,
+  framerule=0.5pt,
+  rulecolor=\color{gray!40},
+  breaklines=true,
+  showstringspaces=false,
+  tabsize=4,
+  captionpos=b
+}
+
+\lstdefinestyle{sqlstyle}{
+  language=SQL,
+  backgroundcolor=\color{codebg},
+  basicstyle=\small\ttfamily,
+  keywordstyle=\bfseries\color{saplred},
+  stringstyle=\color{saplgreen},
+  commentstyle=\itshape\color{gray},
+  numbers=left,
+  numberstyle=\tiny\color{gray},
+  frame=single,
+  framerule=0.5pt,
+  rulecolor=\color{gray!40},
+  breaklines=true,
+  showstringspaces=false,
+  tabsize=4
+}
+
+% ── Custom Boxes ────────────────────────────────────────────
+\tcbuselibrary{skins, breakable}
+
+\newtcolorbox{answerbox}{
+  colback=answerblue,
+  colframe=saplblue,
+  fonttitle=\bfseries\small,
+  title={\textcolor{white}{\faLightbulbO\ Model Answer}},
+  title=Model Answer,
+  arc=3pt,
+  boxrule=0.8pt,
+  left=4pt, right=4pt, top=2pt, bottom=2pt,
+  breakable
+}
+
+\newtcolorbox{tipbox}{
+  colback=tipsyellow,
+  colframe=saplgold,
+  fonttitle=\bfseries\small,
+  title=Examiner's Tip,
+  arc=3pt,
+  boxrule=0.8pt,
+  left=4pt, right=4pt, top=2pt, bottom=2pt,
+  breakable
+}
+
+\newtcolorbox{sectionintro}[1]{
+  colback=saplblue!8,
+  colframe=saplblue,
+  title=#1,
+  fonttitle=\bfseries,
+  arc=4pt,
+  boxrule=1pt,
+  breakable
+}
+
+% ── Question Counter ────────────────────────────────────────
+\newcounter{qnum}[section]
+\renewcommand{\theqnum}{\thesection.\arabic{qnum}}
+\newcommand{\question}[1]{%
+  \stepcounter{qnum}%
+  \vspace{3pt}
+  \noindent\textbf{\textcolor{saplblue}{Q\theqnum.}} \textbf{#1}
+  \vspace{1pt}
+}
+
+% ── Hyperlinks ──────────────────────────────────────────────
+\hypersetup{
+  colorlinks=true,
+  linkcolor=saplblue,
+  urlcolor=saplblue,
+  pdftitle={SAPL Software Engineer Trainee Interview Preparation},
+  pdfauthor={Senior Developer \& Recruiter}
+}
+
+%============================================================
+\begin{document}
+%============================================================
+
+% ── Title Page ──────────────────────────────────────────────
+\begin{titlepage}
+  \centering
+  \vspace*{1.5cm}
+
+  {\Huge\bfseries\color{saplblue} Summit Alliance Port Limited}\\[0.4cm]
+  {\large\color{gray} (SAPL)}\\[1cm]
+
+  \noindent\rule{\linewidth}{1.5pt}\\[0.3cm]
+  {\huge\bfseries\color{sapldark} Software Engineer Trainee}\\[0.2cm]
+  {\Large\bfseries\color{saplgold} Complete Interview \& Test Preparation Guide}\\[0.3cm]
+  \noindent\rule{\linewidth}{1.5pt}\\[1.5cm]
+
+  \begin{tcolorbox}[colback=saplblue!10, colframe=saplblue, width=0.85\textwidth, arc=5pt]
+    \centering
+    \textbf{Prepared from the perspective of a Senior Developer \& Recruiter}\\
+    \vspace{4pt}
+    Covers all test and viva question types based on the official circular
+  \end{tcolorbox}
+
+  \vspace{1.5cm}
+
+  \begin{tabular}{ll}
+    \textbf{Company:}       & Summit Alliance Port Limited (SAPL) \\[4pt]
+    \textbf{Position:}      & Software Engineer Trainee \\[4pt]
+    \textbf{Location:}      & Chattogram, Bangladesh \\[4pt]
+    \textbf{Stipend:}       & BDT 10,000 / month (4-month training) \\[4pt]
+    \textbf{Prepared:}      & March 2026 \\[4pt]
+    \textbf{Stack Focus:}   & PHP / Laravel / MySQL (+ CS Fundamentals) \\
+  \end{tabular}
+
+  \vfill
+
+  \begin{tcolorbox}[colback=saplgold!15, colframe=saplgold, arc=4pt, width=0.9\textwidth]
+    \centering\small
+    \textbf{Note:} SAPL's selection process explicitly tests ``problem-solving and learning capability''. \\
+    This guide covers all written test types, coding problems, and viva questions with model answers.
+  \end{tcolorbox}
+
+  \vspace{1cm}
+  {\small\color{gray} www.saplbd.com \quad|\quad DSE \& CSE Listed since 2008}
+\end{titlepage}
+
+% ── Table of Contents ───────────────────────────────────────
+\tableofcontents
+\newpage
+
+%============================================================
+\section*{About This Guide}
+\addcontentsline{toc}{section}{About This Guide}
+%============================================================
+
+\begin{sectionintro}{How to Use This Guide}
+This is a complete interview preparation document structured into 8 sections covering every
+question type SAPL uses in their selection process. Work through each section in order.
+For written sections, attempt answers under timed conditions before checking the model answers.
+For viva questions, practise saying answers aloud — target 30--60 seconds per question.
+\end{sectionintro}
+
+\vspace{6pt}
+\textbf{Selection Process (from circular):}
+\begin{enumerate}
+  \item \textbf{Written Test} --- Assesses problem-solving and learning capability
+  \item \textbf{Interview (Viva)} --- Personal, technical, and behavioural assessment
+\end{enumerate}
+
+\textbf{What SAPL is testing:}
+\begin{itemize}
+  \item Logical thinking and structured problem-solving
+  \item Fundamental CS knowledge (OOP, DSA, DBMS, Networking)
+  \item Programming ability and algorithmic thinking
+  \item Communication, team-fit, and learning attitude
+  \item Domain awareness (logistics, port operations, enterprise software)
+\end{itemize}
+
+\newpage
+
+%============================================================
+\section{Company \& Domain Knowledge}
+%============================================================
+
+\begin{sectionintro}{Why This Section Matters}
+SAPL is not a tech company --- it is a logistics and port operations company that
+\emph{uses} software. Interviewers here almost always ask what you know about the company
+and industry. Failing this section signals you did not do your homework, regardless of
+how well you code.
+\end{sectionintro}
+
+\subsection{Company Facts Quick Reference}
+
+\begin{tabularx}{\linewidth}{>{\bfseries}lX}
+  \toprule
+  Full Name         & Summit Alliance Port Limited \\
+  Short Name        & SAPL \\
+  Founded           & December 6, 2003 (incorporated as private company) \\
+  Public Listing    & DSE + CSE, October 16, 2008 \\
+  Head Office       & Alliance Building, 63 Pragati Sarani, Baridhara, Dhaka-1212 \\
+  Main Facility     & Katghar, South Patenga, Chattogram-4204 \\
+  Land Area         & $\sim$45 acres (Chattogram Off-Dock) \\
+  Market Share      & $\sim$22.5\% of Bangladesh's containerized exports \\
+  River Terminal    & Muktarpur, Munshiganj (on Dhaleshwari river) --- first private IWCT in BD \\
+  India Operations  & Kolkata Garden Reach Terminal + Patna (via IWAI PPP) \\
+  Parent Group      & Summit Group + Alliance Holdings Limited \\
+  Key Certifications & GSV (Global Security Verification) + ISPS compliant + VGM approved \\
+  \bottomrule
+\end{tabularx}
+
+\vspace{10pt}
+
+\subsection{Major Clients}
+
+\textbf{Global Shipping Lines:} Maersk Line, MSC, CMA-CGM, APL, Hapag-Lloyd, OOCL, ONE, Yang Ming, China Shipping Line\\
+\textbf{Freight Forwarders:} DAMCO (Maersk Logistics), Kuehne+Nagel, APL Logistics, DSV, UPS, Expo Freight
+
+\subsection{Questions \& Model Answers}
+
+\question{What does SAPL do? Describe its core business in two sentences.}
+
+\begin{answerbox}
+Think of SAPL as a big \textbf{parking + packing centre for shipping boxes (containers)} near Chattogram port. When a garments factory wants to send goods abroad, they send their cargo to SAPL, SAPL packs it into a container, handles the paperwork, and sends it to the port. SAPL is the largest company doing this in Bangladesh, handling about 22.5\% of all export containers in the country.
+\end{answerbox}
+
+\begin{tipbox}
+Interviewers love candidates who can describe the company's business clearly. Memorise the one-liner: ``SAPL is the largest off-dock facility in Bangladesh, handling container logistics between factories, Chattogram port, and global shipping lines.''
+\end{tipbox}
+
+\question{What is an ICD (Inland Container Depot)?}
+
+\begin{answerbox}
+Imagine you need to ship goods. Instead of going all the way to the busy port and doing all your paperwork there (which is very crowded), you go to a \textbf{nearby depot} --- that is an ICD. It stores empty containers, lets clients do customs clearance in a less congested place, and then sends the packed container to the port. SAPL's ICD can store around 6,000 empty containers at once.
+\end{answerbox}
+
+\question{What is a CFS (Container Freight Station)?}
+
+\begin{answerbox}
+A CFS is like a big \textbf{warehouse with a packing/unpacking service}. If you are \textbf{exporting}, you bring your goods here --- they store it, put it inside a container, and send it to the port. If you are \textbf{importing}, a full container arrives from the port, they open it here, take out your goods, and give them to you. SAPL has 11 warehouses with a total floor area of 511,000 sq ft for this purpose.
+\end{answerbox}
+
+\question{What is the Muktarpur Terminal? Why is it significant?}
+
+\begin{answerbox}
+Instead of always sending goods by truck on the very busy Dhaka--Chattogram highway, SAPL built a \textbf{river terminal at Muktarpur on the Dhaleshwari river}. Now goods can travel by boat --- which is cheaper and does not add to highway traffic. It is the \textbf{first private river container terminal in Bangladesh}. Garments factories in Narayanganj especially benefit because this terminal is very close to them.
+\end{answerbox}
+
+\question{Who are SAPL's biggest clients and why does that matter to an IT professional?}
+
+\begin{answerbox}
+SAPL's biggest clients are world-famous shipping companies like Maersk, MSC, CMA-CGM, and Kuehne+Nagel. As an IT person, this matters because \textbf{these big companies expect everything to be online, accurate and fast}. They want to see their container status in real time, get their bills online, and upload documents digitally. So the software you build must never go down, must show correct data, and must be fast --- because a late or wrong shipment record can cost millions.
+\end{answerbox}
+
+\question{SAPL is listed on the stock exchange. What does that mean for a software engineer working there?}
+
+\begin{answerbox}
+When a company is listed on the stock market (DSE, CSE), \textbf{the public owns shares in it}, so the government and investors need to see correct financial records every year. For me as a software engineer, this means the billing system, reports, and financial data must be \textbf{100\% accurate and cannot be changed secretly}. I must also add features like audit logs (who changed what and when), proper access control (only authorized people can see financial data), and automatic report generation.
+\end{answerbox}
+
+\question{What kind of software systems would SAPL's IT department build and maintain?}
+
+\begin{answerbox}
+Based on SAPL's operations, the IT team would likely build and maintain:
+\begin{itemize}[noitemsep]
+  \item \textbf{Container Management System} --- tracking container movement, status, location
+  \item \textbf{Client Portal} --- shipment booking, document upload, status tracking
+  \item \textbf{Billing \& Invoice System} --- generating invoices per container/cargo handled
+  \item \textbf{Customs Documentation System} --- export/import documentation workflow
+  \item \textbf{Yard Management System} --- slot allocation for containers in the yard
+  \item \textbf{HR \& Payroll System} --- managing a large workforce
+  \item \textbf{Reporting Dashboard} --- financial and operational reports for management and DSE filings
+\end{itemize}
+\end{answerbox}
+
+\question{Why do you want to join SAPL as a software engineer when it is not a software company?}
+
+\begin{answerbox}
+\textit{(Personalise this answer, but here is a strong structure):}
+
+``SAPL operates at a national scale --- handling over 22\% of Bangladesh's containerised exports, serving Maersk, MSC, and global freight leaders. A company of this complexity, with real-time logistics across multiple terminals, river operations, and international partnerships, needs robust, enterprise-grade software that directly impacts trade and the economy. I want to build systems that have real, visible consequences --- not just internal tools, but platforms that help Bangladesh trade with the world. SAPL's structured 4-month training with mentorship from experienced engineers also gives me the right foundation to grow into a full-fledged developer.''
+\end{answerbox}
+
+\question{What does GSV certification mean and why would it require software support?}
+
+\begin{answerbox}
+GSV is an international security certificate that says ``this facility is safe and follows proper security rules'' --- kind of like an official stamp of approval by the USA's customs authorities. For software, this means SAPL needs a system that \textbf{records every entry and exit} of containers, keeps logs of who accessed what and when, and makes sure no data is changed without permission. Simply put, the software must act like a \textbf{security camera for data} --- recording everything and allowing no tampering.
+\end{answerbox}
+
+\question{If you were to design a simple container tracking database for SAPL, what tables would you create?}
+
+\begin{answerbox}
+At minimum:
+\begin{itemize}[noitemsep]
+  \item \texttt{containers} (id, container\_number, type, status, location, client\_id)
+  \item \texttt{clients} (id, name, contact, type: shipping\_line / freight\_forwarder)
+  \item \texttt{shipments} (id, container\_id, direction: import/export, created\_at)
+  \item \texttt{cargo} (id, shipment\_id, description, weight, quantity)
+  \item \texttt{documents} (id, shipment\_id, doc\_type, file\_path, created\_at)
+  \item \texttt{billing} (id, client\_id, shipment\_id, amount, paid\_at)
+\end{itemize}
+\end{answerbox}
+
+\question{What is the difference between a shipping line and a freight forwarder?}
+
+\begin{answerbox}
+Simple analogy: A \textbf{shipping line} (like Maersk) is like \textbf{the bus company} --- they own the ships and carry the containers across the ocean. A \textbf{freight forwarder} (like Kuehne+Nagel) is like a \textbf{travel agent} --- they don't own ships, but they arrange everything for you: book space on a ship, handle paperwork, clear customs, and organise transport to the port. SAPL provides services to both.
+\end{answerbox}
+
+\question{What does ``off-dock'' mean in port logistics?}
+
+\begin{answerbox}
+``Off-dock'' simply means \textbf{not at the port itself, but nearby}. The Chattogram port is very busy and crowded. Instead of factories going all the way to the port gate to pack their goods and do customs paperwork, they go to SAPL --- which is only 6.5 km away from the port. SAPL does all the work there (packing, paperwork, customs) and then sends the ready container to the port. Less congestion, faster processing, cheaper for everyone.
+\end{answerbox}
+
+\newpage
+
+%============================================================
+\section{Written Aptitude \& Logical Reasoning}
+%============================================================
+
+\begin{sectionintro}{Why This Section Matters}
+SAPL's circular states the test assesses \textbf{``problem-solving and learning capability''} --- this is standard aptitude tested in written exams by Bangladeshi companies. This section covers number series, logical deduction, and mathematical reasoning typical of such tests.
+\end{sectionintro}
+
+\subsection{Number Series}
+
+\question{Find the next number: \quad $2, 6, 12, 20, 30, ?$}
+
+\begin{answerbox}
+\textbf{Answer: 42}\\
+Pattern: differences are $4, 6, 8, 10, 12$ (increasing by 2). So $30 + 12 = 42$.\\
+Formula: $n(n+1)$ where $n = 1, 2, 3\ldots$ gives $2, 6, 12, 20, 30, 42$.
+\end{answerbox}
+
+\question{Find the missing number: \quad $3, 9, 27, 81, ?, 729$}
+
+\begin{answerbox}
+\textbf{Answer: 243}\\
+Each term is multiplied by 3 (geometric sequence, ratio = 3). So $81 \times 3 = 243$.
+\end{answerbox}
+
+\question{Find the next term: \quad $1, 1, 2, 3, 5, 8, 13, ?$}
+
+\begin{answerbox}
+\textbf{Answer: 21}\\
+This is the Fibonacci sequence: each term = sum of previous two. $13 + 8 = 21$.
+\end{answerbox}
+
+\question{Find the missing number: \quad $7, 14, ?, 56, 112$}
+
+\begin{answerbox}
+\textbf{Answer: 28}\\
+Each term is doubled (geometric, ratio = 2). $14 \times 2 = 28$.
+\end{answerbox}
+
+\question{What comes next: \quad $100, 96, 88, 76, 60, ?$}
+
+\begin{answerbox}
+\textbf{Answer: 40}\\
+Differences: $-4, -8, -12, -16, -20$ (increasing by $-4$). So $60 - 20 = 40$.
+\end{answerbox}
+
+\subsection{Mathematical Reasoning}
+
+\question{A container depot handles 1,200 containers per day. If productivity increases by 15\%, how many containers will it handle daily?}
+
+\begin{answerbox}
+\textbf{Answer: 1,380 containers}\\
+Increase = $15\% \times 1200 = 180$. New total = $1200 + 180 = 1380$.
+\end{answerbox}
+
+\question{Out of 80 shipments, 25\% are import and the rest are export. How many are export?}
+
+\begin{answerbox}
+\textbf{Answer: 60 shipments}\\
+Import = $25\% \times 80 = 20$. Export = $80 - 20 = 60$.
+\end{answerbox}
+
+\question{A software project takes 12 days with 6 developers. How many days would it take with 9 developers? (Assume linear scaling.)}
+
+\begin{answerbox}
+\textbf{Answer: 8 days}\\
+Total work = $12 \times 6 = 72$ person-days. With 9 developers: $72 \div 9 = 8$ days.
+\end{answerbox}
+
+\question{If a bug is introduced with probability 0.3 per feature, and a sprint has 5 features, what is the probability that \textbf{no} bugs are introduced?}
+
+\begin{answerbox}
+\textbf{Answer: $0.7^5 = 0.16807 \approx 16.8\%$}\\
+$P(\text{no bug per feature}) = 1 - 0.3 = 0.7$. For 5 independent features: $0.7^5 \approx 0.168$.
+\end{answerbox}
+
+\question{Train A leaves Dhaka at 8:00 AM at 60 km/h. Train B leaves at 9:00 AM at 80 km/h on the same route. At what time does Train B catch Train A?}
+
+\begin{answerbox}
+\textbf{Answer: 12:00 PM (noon)}\\
+By 9:00 AM, Train A has a 60 km head start. Closing speed = $80 - 60 = 20$ km/h.\\
+Time to close 60 km = $60 \div 20 = 3$ hours after 9:00 AM = \textbf{12:00 PM}.
+\end{answerbox}
+
+\subsection{Logical Deduction}
+
+\question{All software bugs cause errors. Some errors crash the system. Can we conclude that some software bugs crash the system?}
+
+\begin{answerbox}
+\textbf{Answer: Not necessarily} (Cannot be concluded with certainty)\\
+All bugs \textit{cause errors}, but only \textit{some} errors crash the system. We cannot be certain that the errors from software bugs are among those that crash the system. This is a classic syllogism trap.
+\end{answerbox}
+
+\question{A program crashes only when both condition A and condition B are true. Condition A is true. The program did NOT crash. What can you conclude about condition B?}
+
+\begin{answerbox}
+\textbf{Answer: Condition B must be FALSE.}\\
+For a crash: A AND B must be true. A is true, but no crash occurred.\\
+Therefore B must be false. (Logical contrapositive / Modus Tollens)
+\end{answerbox}
+
+\question{Arrange these SDLC phases in correct order: \textit{Testing, Design, Maintenance, Requirements, Development}}
+
+\begin{answerbox}
+\textbf{Correct order:}
+\textbf{Requirements} $\rightarrow$ \textbf{Design} $\rightarrow$ \textbf{Development} $\rightarrow$ \textbf{Testing} $\rightarrow$ \textbf{Maintenance}
+\end{answerbox}
+
+\subsection{Analytical Puzzle}
+
+\question{4 developers --- Arif, Bashir, Carla, and Dipu --- are assigned to 4 modules: Database, UI, API, and Security. Arif does not work on UI or Security. Bashir works on Database. Carla does not work on API. What module does each person work on?}
+
+\begin{answerbox}
+\textbf{Deduction:}
+\begin{itemize}[noitemsep]
+  \item Bashir $\to$ \textbf{Database} (given)
+  \item Arif not UI, not Security $\to$ Arif $\to$ \textbf{API}
+  \item Carla not API (taken by Arif) $\to$ Carla $\to$ \textbf{Security} or \textbf{UI}. Carla not API, so Carla $\to$ \textbf{UI} or \textbf{Security}
+  \item Dipu gets what's left
+  \item Arif took API. Remaining: UI, Security for Carla and Dipu. Carla not API (already resolved). No further constraint on Carla vs UI/Security $\to$ \textbf{Carla: UI, Dipu: Security} (either valid unless further constraint)
+\end{itemize}
+\textbf{Final:} Arif = API, Bashir = Database, Carla = UI, Dipu = Security.
+\end{answerbox}
+
+\newpage
+
+%============================================================
+\section{CS Fundamentals}
+%============================================================
+
+\begin{sectionintro}{Scope}
+This section covers OOP, SOLID principles, Data Structures, Algorithms, Operating Systems,
+Networking, SDLC, and Git --- all at a fresh-graduate level. These are universally tested
+regardless of technology stack.
+\end{sectionintro}
+
+\subsection{Object-Oriented Programming (OOP)}
+
+\question{What are the 4 pillars of OOP? Give a one-line definition and a logistics-domain example for each.}
+
+\begin{answerbox}
+\begin{enumerate}[noitemsep, label=\arabic*.]  
+  \item \textbf{Encapsulation} --- Hide your data, show only what is needed.\\  
+  \textit{Example:} A TV remote has buttons (public methods) but you cannot touch the circuit board inside (private data). In code: \texttt{Container} class hides its \texttt{\$status} variable but gives you \texttt{getStatus()} to read it.
+
+  \item \textbf{Inheritance} --- A child class gets everything from the parent class.\\  
+  \textit{Example:} A ``Reefer Container'' (fridge container) is still a container --- it has all container properties \textbf{plus} a temperature setting. So \texttt{ReeferContainer extends Container}.
+
+  \item \textbf{Polymorphism} --- Same function name, different behaviour depending on the class.\\  
+  \textit{Example:} Both \texttt{Dog} and \texttt{Cat} have a method \texttt{speak()} --- Dog says ``Woof'', Cat says ``Meow''. Same method name, different result.
+
+  \item \textbf{Abstraction} --- Show only the important parts, hide the complex details.\\  
+  \textit{Example:} When you drive a car, you just press the accelerator --- you don't need to know how the engine works. In code: an interface shows only method names, not the implementation.
+\end{enumerate}
+\end{answerbox}
+
+\question{What is the difference between a class and an object?}
+
+\begin{answerbox}
+Think of a \textbf{class} as a \textbf{cookie cutter} and an \textbf{object} as the actual \textbf{cookie}. The cookie cutter (class) defines the shape. You can use it to make many cookies (objects), each with their own filling.\\[4pt]
+\textit{Real example:} \texttt{Container} is the class (the blueprint). \texttt{\$c1 = new Container("MSCU123")} is an object (a specific real container). You define the class once but create as many objects as needed.
+\end{answerbox}
+
+\question{What is the difference between method overloading and method overriding?}
+
+\begin{answerbox}
+\begin{itemize}[noitemsep]
+  \item \textbf{Overloading} = Same method name, \textbf{different number of inputs}, in the \textbf{same} class.\\  
+  \textit{Example:} \texttt{add(2, 3)} and \texttt{add(2, 3, 4)} are both called "add" but take different number of parameters. \textit{(Note: PHP doesn't support this the traditional way.)}
+  
+  \item \textbf{Overriding} = Child class \textbf{replaces} a method it inherited from the parent class.\\  
+  \textit{Example:} \texttt{Animal} has a method \texttt{speak()}. \texttt{Dog extends Animal} and writes its own \texttt{speak()} that returns ``Woof!'' instead. The child overrides the parent's version.
+\end{itemize}
+\end{answerbox}
+
+\question{What is the difference between an abstract class and an interface?}
+
+\begin{answerbox}
+Easy way to remember:\\[4pt]
+\textbf{Abstract Class} = A \textbf{half-finished class}. It has some code already written and some methods left blank for child classes to fill in. A class can only extend ONE abstract class.\\[4pt]
+\textit{Example:} \texttt{abstract class Vehicle} has \texttt{startEngine()} already coded, but leaves \texttt{fuelType()} blank.\\[8pt]
+\textbf{Interface} = A \textbf{contract/promise}. It only lists method names with no code at all --- it just says ``whoever uses me MUST have these methods''. A class can implement MANY interfaces.\\[4pt]
+\textit{Example:} \texttt{interface Trackable} says every class that implements it must have a \texttt{getLocation()} method --- but doesn't say how.\\[6pt]
+\textbf{Simple rule:} Use abstract class when you want to share some code. Use interface when you just want to set rules.
+\end{answerbox}
+
+\question{What is a constructor? What is a destructor?}
+
+\begin{answerbox}
+\textbf{Constructor} = The method that runs \textbf{automatically when you create an object}. It sets up the initial values.\\[4pt]
+\textit{Real-life analogy:} When you buy a new phone, the factory sets the default wallpaper, ringtone, and language before you even turn it on --- that is the constructor.\\[4pt]In PHP it is called \texttt{\_\_construct()}. Example: when you do \texttt{new Container("MSCU123")}, the constructor automatically saves ``MSCU123'' as the container number.\\[8pt]
+\textbf{Destructor} = The method that runs \textbf{automatically when the object is deleted}. It cleans up after itself (e.g., closes a database connection, frees memory).\\[4pt]In PHP it is called \texttt{\_\_destruct()}. Most of the time you don't need to write one, but it is useful for cleanup tasks.
+\end{answerbox}
+
+\subsection{SOLID Principles}
+
+\question{What does SOLID stand for? Name each principle in one sentence.}
+
+\begin{answerbox}
+\begin{enumerate}[noitemsep, label=\textbf{\Alph*.}]
+  \item \textbf{S --- Single Responsibility:} One class = one job. A \texttt{UserController} should not also send emails.
+  \item \textbf{O --- Open/Closed:} You should be able to add new features \textbf{without editing} the existing class. Just extend it.
+  \item \textbf{L --- Liskov Substitution:} If \texttt{Dog extends Animal}, everywhere you use \texttt{Animal}, you should be able to use \texttt{Dog} without anything breaking.
+  \item \textbf{I --- Interface Segregation:} Don't force a class to have methods it doesn't need. Make smaller, focused interfaces.
+  \item \textbf{D --- Dependency Inversion:} Depend on interfaces/abstractions, not on specific classes. So it is easy to swap one part out.
+\end{enumerate}
+\end{answerbox}
+
+\question{Give a real-world example of a Single Responsibility Principle violation and its fix.}
+
+\begin{answerbox}
+\textbf{Real-life analogy:} Imagine one person who is the \textbf{driver, cook, accountant, and security guard} of a company --- that is too many jobs for one person. If the cook job changes, you have to change the same person who drives.\\[6pt]
+\textbf{Violation in code:} A \texttt{ShipmentController} that also calculates billing, sends emails, and writes log files --- it has 4 different jobs.\\[4pt]
+\textbf{Fix:} Give each job to a different class:\\[-4pt]
+\begin{itemize}[noitemsep]
+  \item \texttt{ShipmentController} --- only handles web requests
+  \item \texttt{BillingService} --- only calculates bills
+  \item \texttt{EmailService} --- only sends emails
+  \item \texttt{Logger} --- only writes logs
+\end{itemize}
+Now if billing formula changes, you only touch \texttt{BillingService}.
+\end{answerbox}
+
+\subsection{Data Structures \& Algorithms}
+
+\question{What is Big-O notation? What does O(1), O(n), O(n\textsuperscript{2}), and O(log n) mean?}
+
+\begin{answerbox}
+Big-O is a way to describe \textbf{how slow or fast a program becomes when the data gets bigger}.\\[4pt]
+\begin{itemize}[noitemsep]
+  \item \textbf{O(1)} --- Always the same speed, no matter how much data. Like opening page 50 of a book directly --- you don't read all pages first.
+  \item \textbf{O(n)} --- If data doubles, time doubles. Like finding your name in an unsorted list by reading one by one.
+  \item \textbf{O(n\textsuperscript{2})} --- Very slow for large data. Like comparing every student's mark with every other student's mark (nested loop). 100 students = 10,000 comparisons.
+  \item \textbf{O(log n)} --- Very fast even for huge data. Like finding a word in a dictionary --- you open the middle, go left or right, middle again, etc. 1 million items needs only about 20 steps.
+\end{itemize}
+\end{answerbox}
+
+\question{What is the difference between an Array and a Linked List?}
+
+\begin{answerbox}
+\textbf{Array:} Like seats in a cinema --- all seats are \textbf{numbered and next to each other}. You can go directly to seat 15 in one step. But if you want to add a new seat in the middle, you have to move everyone.\\[6pt]
+\textbf{Linked List:} Like a treasure hunt game --- each clue tells you where the next one is. To get to clue 10, you must follow clues 1, 2, 3... all the way. But adding a new clue anywhere is easy --- just change two pointers.\\[6pt]
+\begin{tabular}{>{\bfseries}p{3cm}p{4cm}p{4.5cm}}
+  \toprule
+  & Array & Linked List \\
+  \midrule
+  Get item by position & Very fast (O(1)) & Slow --- read from start (O(n)) \\
+  Insert in middle & Slow --- shift all (O(n)) & Fast if you have the pointer (O(1)) \\
+  Memory & Less & More (stores a pointer too) \\
+  \bottomrule
+\end{tabular}
+\end{answerbox}
+
+\question{What is a Stack? What is a Queue? How are they different?}
+
+\begin{answerbox}
+\textbf{Stack = LIFO (Last In, First Out).}\\  
+Think of a \textbf{stack of plates} --- you always take the top plate (the last one added) first. You add on top (push) and remove from top (pop).\\  
+\textit{Real use:} Browser back button works like a stack. You visit Google, then YouTube, then Facebook. Press back --- Facebook removed, then YouTube.\\[8pt]
+\textbf{Queue = FIFO (First In, First Out).}\\  
+Think of a \textbf{line at a bus stop} --- the person who arrived first gets on the bus first. You add at the back (enqueue) and remove from the front (dequeue).\\  
+\textit{Real use:} Print queue, job ticket system, container loading order at SAPL.
+\end{answerbox}
+
+\question{What are the three tree traversal methods? List the visit order for each.}
+
+\begin{answerbox}
+For a tree, each node has a Left child, the Node itself, and a Right child. How you visit them gives the traversal name:\\[4pt]
+\begin{itemize}[noitemsep]
+  \item \textbf{In-order (Left $\to$ Node $\to$ Right):} Go deep left first, then read the node, then go right. This gives you values in \textbf{sorted ascending order} for a BST.
+  \item \textbf{Pre-order (Node $\to$ Left $\to$ Right):} Read the node first, then go left, then right. Good for \textbf{copying} or printing a tree structure.
+  \item \textbf{Post-order (Left $\to$ Right $\to$ Node):} Go through both children first, then read the node last. Good for \textbf{deleting} a tree or calculating expressions (e.g., $3 + 4$ becomes ``3, 4, +'').
+\end{itemize}
+\textit{Memory tip:} ``In'' = sorted, ``Pre'' = node comes first, ``Post'' = node comes last.
+\end{answerbox}
+
+\question{What is a Binary Search Tree (BST)? What is the time complexity of search?}
+
+\begin{answerbox}
+A BST is a tree where there is a simple rule: \textbf{smaller values go to the left, bigger values go to the right} of every node.\\[4pt]
+\textit{Example:} Insert 5, 3, 7 into a BST. 5 is the root. 3 goes left (smaller), 7 goes right (bigger). Now to find 3, you just go: ``Is 3 $<$ 5? Yes, go left'' --- found! You never had to check 7.\\[4pt]
+\textbf{Search time:} Usually \textbf{O(log n)} --- you cut the remaining nodes in half with every step (like a dictionary). In the worst case (if all numbers are inserted in sorted order, making a straight line), it becomes \textbf{O(n)} --- just like a regular list.
+\end{answerbox}
+
+\subsection{Operating Systems}
+
+\question{What is the difference between a process and a thread?}
+
+\begin{answerbox}
+\textbf{Process} = A \textbf{fully independent running program}. Like opening Chrome and then opening WhatsApp --- they are separate processes with their own memory. If Chrome crashes, WhatsApp still works.\\[6pt]
+\textbf{Thread} = A \textbf{smaller task running inside a process}. Like Chrome having one thread loading a page, another thread playing a YouTube video, and another downloading a file --- all inside the same Chrome program, sharing the same memory.\\[4pt]
+\textit{Simple analogy:} A restaurant (process) has multiple waiters (threads). All waiters share the same kitchen (memory). If a new restaurant opens next door, that is a new process.
+\end{answerbox}
+
+\question{What is a deadlock? What are the four necessary conditions for it?}
+
+\begin{answerbox}
+\textbf{Simple example of a deadlock:} Person A is holding a pen and waiting for an eraser. Person B is holding the eraser and waiting for the pen. Both are waiting for each other forever --- that is a deadlock.\\[6pt]
+\textbf{4 conditions that must ALL be true for a deadlock to happen:}
+\begin{enumerate}[noitemsep, label=\arabic*.]
+  \item \textbf{Mutual Exclusion:} Only one person can use a resource at a time (pen cannot be shared)
+  \item \textbf{Hold and Wait:} One person is holding something AND waiting for something else at the same time
+  \item \textbf{No Preemption:} You cannot forcibly snatch the pen from Person A --- they must give it willingly
+  \item \textbf{Circular Wait:} A is waiting for B, B is waiting for A --- a circle of waiting
+\end{enumerate}
+\textit{Break any one of these 4 conditions and the deadlock cannot happen.}
+\end{answerbox}
+
+\subsection{Networking}
+
+\question{What is the difference between HTTP and HTTPS?}
+
+\begin{answerbox}
+\textbf{HTTP} is like sending a \textbf{postcard} --- everyone who handles it (the postman, people at the post office) can read what's written on it.\\[4pt]
+\textbf{HTTPS} is like putting that postcard inside a \textbf{sealed envelope with a lock} --- only the person with the matching key (the destination server) can open and read it.\\[6pt]
+In technical terms: HTTPS encrypts the data using SSL/TLS so even if someone intercepts it, they only see scrambled characters. HTTPS also proves you are talking to the real website (not a fake one). HTTP uses port 80, HTTPS uses port 443.\\[4pt]
+\textit{Rule:} Any website that asks for a password or payment info MUST use HTTPS.
+\end{answerbox}
+
+\question{What are common HTTP status codes? What does each mean?}
+
+\begin{answerbox}
+\begin{tabular}{>{\bfseries}ll}
+  \toprule
+  Code & Meaning \\
+  \midrule
+  200 & OK --- Request succeeded \\
+  201 & Created --- Resource successfully created (POST) \\
+  301 & Moved Permanently --- URL has changed permanently \\
+  400 & Bad Request --- Client sent invalid data \\
+  401 & Unauthorized --- Authentication required \\
+  403 & Forbidden --- Authenticated but no permission \\
+  404 & Not Found --- Resource does not exist \\
+  422 & Unprocessable Entity --- Validation failed \\
+  500 & Internal Server Error --- Server-side problem \\
+  503 & Service Unavailable --- Server is down/maintenance \\
+  \bottomrule
+\end{tabular}
+\end{answerbox}
+
+\question{What is a REST API? Name 4 REST principles.}
+
+\begin{answerbox}
+A REST API is a way for two applications to \textbf{talk to each other using normal web links (HTTP)}. Think of it like a menu in a restaurant --- the menu (API) tells you what you can order. You (the client app) order, and the kitchen (server) sends back the food (data).\\[6pt]
+For example: SAPL's mobile app calls \texttt{GET /api/containers/123} and the server returns the container status as JSON.\\[6pt]
+\textbf{4 main principles:}
+\begin{enumerate}[noitemsep]
+  \item \textbf{Stateless:} Each request is independent. The server does not remember previous requests --- every request must include all info (like your token/login credentials).
+  \item \textbf{Client-Server:} The app (client) and the data system (server) are separate. The frontend doesn't care how the database is structured.
+  \item \textbf{Uniform Interface:} Use standard HTTP methods: \texttt{GET} (read), \texttt{POST} (create), \texttt{PUT} (update), \texttt{DELETE} (delete).
+  \item \textbf{Resource-based URLs:} Every piece of data has a clear URL: \texttt{/containers}, \texttt{/shipments/5}, etc.
+\end{enumerate}
+\end{answerbox}
+
+\question{What happens step-by-step when you type \texttt{https://saplbd.com} in a browser?}
+
+\begin{answerbox}
+\begin{enumerate}[noitemsep, label=\arabic*.]
+  \item \textbf{DNS Lookup:} Browser asks ``What is the IP address (phone number) of saplbd.com?'' --- like looking up someone's number in a phone book.
+  \item \textbf{Connect to Server:} Browser dials that IP address and makes a connection (TCP handshake --- like saying ``Hello? Can you hear me? Yes!'').
+  \item \textbf{Secure Handshake:} Since it is HTTPS, the browser verifies the website's security certificate (like checking someone's ID card) and sets up encryption.
+  \item \textbf{Request the Page:} Browser sends: ``Please give me your homepage'' (HTTP GET request).
+  \item \textbf{Server Responds:} Server sends back the HTML code of the homepage with status 200 OK.
+  \item \textbf{Load Resources:} Browser reads the HTML and fetches all linked images, CSS, JavaScript files.
+  \item \textbf{Render Page:} Browser draws everything on screen --- the page you see!
+\end{enumerate}
+\end{answerbox}
+
+\subsection{SDLC \& Version Control}
+
+\question{What is the difference between Waterfall and Agile methodologies?}
+
+\begin{answerbox}
+\textbf{Waterfall} = Build the whole thing step by step, one phase at a time, and deliver at the very end. Like \textbf{building a house} --- you first complete the foundation, then walls, then roof. You don't show the client a half-built house. Changing requirements mid-way is expensive.\\[6pt]
+\textbf{Agile} = Build in small chunks (sprints, usually 2 weeks), show the client after each chunk, get feedback, adjust, repeat. Like \textbf{growing a garden} --- you plant, water, see what grows, adjust, plant more.\\[6pt]
+\begin{tabular}{>{\bfseries}p{3cm}p{4.5cm}p{4.5cm}}
+  \toprule
+  & Waterfall & Agile \\
+  \midrule
+  Progress & One long phase at a time & Small sprints of 1--4 weeks \\
+  Changes & Very difficult, costly & Welcome, expected \\
+  Client sees result & Only at the end & After every sprint \\
+  Best for & Fixed, clear requirements & Changing requirements \\
+  \bottomrule
+\end{tabular}
+\end{answerbox}
+
+\question{What are the essential Git commands every developer must know?}
+
+\begin{answerbox}
+\begin{tabular}{>{\ttfamily\footnotesize}p{5.5cm}p{7cm}}
+  \toprule
+  \normalfont\bfseries Command & \normalfont\bfseries Purpose \\
+  \midrule
+  git init & Initialise a new repository \\
+  git clone [url] & Clone a remote repository \\
+  git status & Show changed/untracked files \\
+  git add . & Stage all changes \\
+  git commit -m "message" & Save staged changes with message \\
+  git push origin main & Push commits to remote \\
+  git pull & Fetch + merge remote changes \\
+  git branch feature-x & Create new branch \\
+  git checkout feature-x & Switch to branch \\
+  git merge feature-x & Merge branch into current \\
+  git log --oneline & View commit history \\
+  git stash & Temporarily save uncommitted changes \\
+  \bottomrule
+\end{tabular}
+\end{answerbox}
+
+\question{What is a merge conflict in Git? How do you resolve it?}
+
+\begin{answerbox}
+\textbf{Simple scenario:} You and your teammate both edited the same line in the same file at the same time. When you try to merge, Git says ``I don't know which version to keep --- you decide!'' That is a conflict.\\[6pt]
+\textbf{How to fix it:}
+\begin{enumerate}[noitemsep]
+  \item Git marks the conflict in the file like this:\\  \texttt{<<<<<<< your branch}\\  \texttt{Your line}\\  \texttt{=======}\\  \texttt{Teammate's line}\\  \texttt{>>>>>>> their branch}
+  \item Open the file, read both versions, keep whichever is correct (or combine both).
+  \item Delete the \texttt{<<<<}, \texttt{====}, \texttt{>>>>} markers.
+  \item Save, then run \texttt{git add filename} and \texttt{git commit}.
+\end{enumerate}
+\textit{Tip:} Tools like VS Code highlight conflicts with coloured buttons ``Accept Current'', ``Accept Incoming'' so you don't have to edit manually.
+\end{answerbox}
+
+\newpage
+
+%============================================================
+\section{Database \& SQL}
+%============================================================
+
+\begin{sectionintro}{Why This Section Is Weighted Heavily}
+SAPL is a data-intensive logistics company. Every container movement, shipment, billing record,
+and customs document is stored and queried. Expect heavy SQL in both written test and viva.
+All examples use SAPL-relevant table schemas.
+\end{sectionintro}
+
+\subsection{Schema Reference (Used Throughout This Section)}
+
+\begin{lstlisting}[style=sqlstyle, caption=SAPL Sample Database Schema]
+-- Used in all SQL examples below
+CREATE TABLE clients (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    name VARCHAR(100) NOT NULL,
+    type ENUM('shipping_line', 'freight_forwarder') NOT NULL
+);
+
+CREATE TABLE containers (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    container_number VARCHAR(20) UNIQUE NOT NULL,
+    type ENUM('dry', 'reefer', 'open_top') NOT NULL,
+    client_id INT,
+    FOREIGN KEY (client_id) REFERENCES clients(id)
+);
+
+CREATE TABLE shipments (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    container_id INT NOT NULL,
+    direction ENUM('import', 'export') NOT NULL,
+    status ENUM('pending', 'processing', 'completed') DEFAULT 'pending',
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (container_id) REFERENCES containers(id)
+);
+
+CREATE TABLE billing (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    client_id INT NOT NULL,
+    shipment_id INT NOT NULL,
+    amount DECIMAL(10,2) NOT NULL,
+    paid_at DATETIME NULL,
+    FOREIGN KEY (client_id) REFERENCES clients(id),
+    FOREIGN KEY (shipment_id) REFERENCES shipments(id)
+);
+\end{lstlisting}
+
+\subsection{Normalization \& ACID}
+
+\question{What is database normalization? Explain 1NF, 2NF, and 3NF with a simple example.}
+
+\begin{answerbox}
+Normalization means \textbf{organising your tables properly so data is not repeated and stays correct}. Think of it like keeping your room tidy --- no duplicate things, everything in its right place.\\[6pt]
+
+\textbf{1NF --- Each cell must hold ONE value only (no lists inside a cell).}\\  
+\textit{Bad:} \texttt{clients} column = ``Maersk, MSC, APL'' (3 values in 1 cell).\\  
+\textit{Good:} Each client gets its own row.\\[6pt]
+
+\textbf{2NF --- Every column must depend on the FULL primary key (not just part of it).}\\  
+\textit{Example:} If a table has a composite key \texttt{(shipment\_id, client\_id)}, then \texttt{client\_name} should NOT be in this table because it only depends on \texttt{client\_id}, not both.\\  
+\textit{Fix:} Put \texttt{client\_name} in a separate \texttt{clients} table.\\[6pt]
+
+\textbf{3NF --- Non-key columns must NOT depend on other non-key columns.}\\  
+\textit{Example:} If \texttt{shipments} has \texttt{client\_id} and \texttt{client\_city}, the city depends on the client, not on the shipment. That is a ``hidden'' dependency.\\  
+\textit{Fix:} Move \texttt{client\_city} to the \texttt{clients} table.
+\end{answerbox}
+
+\question{What are ACID properties in databases? Why do they matter for SAPL?}
+
+\begin{answerbox}
+ACID is a set of rules that make sure database transactions don't go wrong. Use this easy story to remember:\\[4pt]
+\begin{itemize}[noitemsep]
+  \item \textbf{A --- Atomicity (All or Nothing):} If you transfer money from account A to B, both the debit and credit must happen together. If the debit happens but then the system crashes before the credit --- the whole thing is cancelled. \textit{At SAPL:} Either a shipment record AND its billing are both saved, or neither is.
+
+  \item \textbf{C --- Consistency (Rules must be followed):} The database must stay valid. A shipment cannot have a \texttt{container\_id} that doesn't exist. Foreign keys and constraints are enforced.
+
+  \item \textbf{I --- Isolation (Transactions don't interfere):} If two people are editing the same container record at the same time, each transaction runs as if it is the only one. No mixed-up data.
+
+  \item \textbf{D --- Durability (Saved means saved):} Once a transaction is committed, even if the server crashes immediately after, the data is not lost. It is written to permanent storage.
+\end{itemize}
+\end{answerbox}
+
+\question{What is the difference between Primary Key, Foreign Key, Unique Key, and Index?}
+
+\begin{answerbox}
+\begin{tabular}{>{\bfseries}p{2.5cm}p{4cm}p{5.5cm}}
+  \toprule
+  Key Type & Definition & Example at SAPL \\
+  \midrule
+  Primary Key & Uniquely identifies each row; NOT NULL + UNIQUE; only one per table & \texttt{containers.id} \\
+  Foreign Key & Links to a Primary Key in another table; enforces referential integrity & \texttt{shipments.container\_id} references \texttt{containers.id} \\
+  Unique Key & All values in column must be unique; can be NULL; multiple allowed & \texttt{containers.container\_number} \\
+  Index & Data structure speeding up searches; not a constraint & Index on \texttt{shipments.created\_at} for date queries \\
+  \bottomrule
+\end{tabular}
+\end{answerbox}
+
+\subsection{SQL Joins}
+
+\question{What are the SQL JOIN types? Explain each and when to use them.}
+
+\begin{answerbox}
+\begin{itemize}[noitemsep]
+  \item \textbf{INNER JOIN:} Returns only rows where there is a match in \textit{both} tables. Most common.
+  \item \textbf{LEFT JOIN:} Returns all rows from left table + matching rows from right. Non-matching right rows show NULL.
+  \item \textbf{RIGHT JOIN:} Opposite of LEFT JOIN. All rows from right table.
+  \item \textbf{FULL OUTER JOIN:} All rows from both tables; NULL where no match. (MySQL uses \texttt{LEFT JOIN UNION RIGHT JOIN})
+\end{itemize}
+\textit{At SAPL:} Use LEFT JOIN to list all clients \textit{including} those with no shipments yet.
+\end{answerbox}
+
+\subsection{SQL Coding Problems}
+
+\question{Write a query to list all container numbers with their client names.}
+
+\begin{lstlisting}[style=sqlstyle]
+SELECT
+    containers.container_number,
+    clients.name AS client_name,
+    containers.type
+FROM containers
+INNER JOIN clients ON containers.client_id = clients.id
+ORDER BY clients.name;
+\end{lstlisting}
+
+\question{Find the top 5 clients by total number of shipments.}
+
+\begin{lstlisting}[style=sqlstyle]
+SELECT
+    clients.name,
+    COUNT(shipments.id) AS total_shipments
+FROM clients
+INNER JOIN containers ON containers.client_id = clients.id
+INNER JOIN shipments ON shipments.container_id = containers.id
+GROUP BY clients.id, clients.name
+ORDER BY total_shipments DESC
+LIMIT 5;
+\end{lstlisting}
+
+\question{Show all shipments that are still pending, along with container number and client name.}
+
+\begin{lstlisting}[style=sqlstyle]
+SELECT
+    shipments.id AS shipment_id,
+    containers.container_number,
+    clients.name AS client_name,
+    shipments.direction,
+    shipments.created_at
+FROM shipments
+INNER JOIN containers ON shipments.container_id = containers.id
+INNER JOIN clients ON containers.client_id = clients.id
+WHERE shipments.status = 'pending'
+ORDER BY shipments.created_at ASC;
+\end{lstlisting}
+
+\question{List all clients who have NOT made any shipments (use LEFT JOIN).}
+
+\begin{lstlisting}[style=sqlstyle]
+SELECT clients.id, clients.name
+FROM clients
+LEFT JOIN containers ON containers.client_id = clients.id
+LEFT JOIN shipments ON shipments.container_id = containers.id
+WHERE shipments.id IS NULL;
+\end{lstlisting}
+
+\question{Find total billed amount per client and show only those with total billing above BDT 50,000.}
+
+\begin{lstlisting}[style=sqlstyle]
+SELECT
+    clients.name,
+    SUM(billing.amount) AS total_billed
+FROM billing
+INNER JOIN clients ON billing.client_id = clients.id
+GROUP BY clients.id, clients.name
+HAVING SUM(billing.amount) > 50000
+ORDER BY total_billed DESC;
+\end{lstlisting}
+
+\question{Find duplicate container numbers in the containers table.}
+
+\begin{lstlisting}[style=sqlstyle]
+SELECT
+    container_number,
+    COUNT(*) AS occurrences
+FROM containers
+GROUP BY container_number
+HAVING COUNT(*) > 1;
+\end{lstlisting}
+
+\question{What is the difference between WHERE and HAVING?}
+
+\begin{answerbox}
+\textbf{Easy way to remember:}\\[4pt]
+\textbf{WHERE} = Filter \textbf{before grouping} (like choosing students before putting them in groups).\\  
+\textit{Example:} \texttt{WHERE direction = 'export'} --- only look at export shipments.\\[6pt]
+\textbf{HAVING} = Filter \textbf{after grouping} (like removing groups that are too small after grouping).\\  
+\textit{Example:} \texttt{HAVING COUNT(*) > 10} --- only show clients who have more than 10 shipments.\\[6pt]
+\textit{Key difference:} You \textbf{cannot} use \texttt{SUM()}, \texttt{COUNT()} etc. inside WHERE. You can only use them inside HAVING.
+\end{answerbox}
+
+\question{What is a database transaction? Write an example using START TRANSACTION and ROLLBACK.}
+
+\begin{answerbox}
+A transaction is a sequence of SQL operations that execute as a single unit. Either all succeed (COMMIT) or all are undone (ROLLBACK).
+\end{answerbox}
+
+\begin{lstlisting}[style=sqlstyle]
+START TRANSACTION;
+
+INSERT INTO shipments (container_id, direction, status)
+VALUES (10, 'export', 'pending');
+
+INSERT INTO billing (client_id, shipment_id, amount)
+VALUES (3, LAST_INSERT_ID(), 15000.00);
+
+-- If everything looks correct:
+COMMIT;
+
+-- If something went wrong:
+-- ROLLBACK;  -- Undoes both inserts
+\end{lstlisting}
+
+\newpage
+
+%============================================================
+\section{Coding \& Programming Problems}
+%============================================================
+
+\begin{sectionintro}{Instructions}
+These are expected to be solved on paper or a simple text editor. Write clean, readable code.
+Show your logic clearly. Language: PHP (or any you are comfortable with).
+These problems test algorithmic thinking, not framework knowledge.
+\end{sectionintro}
+
+\subsection{Classic Logic Problems}
+
+\question{FizzBuzz: Print numbers 1--30. For multiples of 3 print ``Fizz'', multiples of 5 print ``Buzz'', multiples of both print ``FizzBuzz''.}
+
+\begin{lstlisting}[style=phpstyle]
+<?php
+for ($i = 1; $i <= 30; $i++) {
+    if ($i % 15 === 0) {
+        echo "FizzBuzz\n";
+    } elseif ($i % 3 === 0) {
+        echo "Fizz\n";
+    } elseif ($i % 5 === 0) {
+        echo "Buzz\n";
+    } else {
+        echo $i . "\n";
+    }
+}
+\end{lstlisting}
+
+\question{Write a function to check if a string is a palindrome.}
+
+\begin{lstlisting}[style=phpstyle]
+<?php
+function isPalindrome(string $str): bool {
+    // Remove spaces and convert to lowercase for clean comparison
+    $clean = strtolower(str_replace(' ', '', $str));
+    return $clean === strrev($clean);
+}
+
+// Test
+var_dump(isPalindrome("racecar"));   // true
+var_dump(isPalindrome("SAPL"));      // false
+var_dump(isPalindrome("A man a plan a canal Panama")); // true
+\end{lstlisting}
+
+\question{Write a function to reverse a string WITHOUT using strrev().}
+
+\begin{lstlisting}[style=phpstyle]
+<?php
+function reverseString(string $str): string {
+    $result = '';
+    $length = strlen($str);
+    for ($i = $length - 1; $i >= 0; $i--) {
+        $result .= $str[$i];
+    }
+    return $result;
+}
+
+echo reverseString("Container"); // reninatnoC
+\end{lstlisting}
+
+\question{Find the largest number in an array without using built-in max().}
+
+\begin{lstlisting}[style=phpstyle]
+<?php
+function findMax(array $numbers): int|float {
+    if (empty($numbers)) {
+        throw new InvalidArgumentException("Array cannot be empty");
+    }
+    $max = $numbers[0];
+    for ($i = 1; $i < count($numbers); $i++) {
+        if ($numbers[$i] > $max) {
+            $max = $numbers[$i];
+        }
+    }
+    return $max;
+}
+
+echo findMax([3, 91, 17, 45, 8]); // 91
+\end{lstlisting}
+
+\question{Find all duplicate values in an array.}
+
+\begin{lstlisting}[style=phpstyle]
+<?php
+function findDuplicates(array $arr): array {
+    $count   = [];
+    $duplicates = [];
+
+    foreach ($arr as $item) {
+        $count[$item] = ($count[$item] ?? 0) + 1;
+    }
+
+    foreach ($count as $value => $occurrences) {
+        if ($occurrences > 1) {
+            $duplicates[] = $value;
+        }
+    }
+    return $duplicates;
+}
+
+print_r(findDuplicates(['MSCU', 'TCNU', 'MSCU', 'HLXU', 'TCNU']));
+// Output: ['MSCU', 'TCNU']
+\end{lstlisting}
+
+\question{Write factorial function both recursively and iteratively.}
+
+\begin{lstlisting}[style=phpstyle]
+<?php
+// Recursive
+function factorialRecursive(int $n): int {
+    if ($n <= 1) return 1;
+    return $n * factorialRecursive($n - 1);
+}
+
+// Iterative
+function factorialIterative(int $n): int {
+    $result = 1;
+    for ($i = 2; $i <= $n; $i++) {
+        $result *= $i;
+    }
+    return $result;
+}
+
+echo factorialRecursive(5);  // 120
+echo factorialIterative(5);  // 120
+\end{lstlisting}
+
+\begin{tipbox}
+Interviewers often follow up with: ``Why might iterative be better than recursive for large n?'' Answer: Recursive calls consume stack memory and risk stack overflow for very large inputs. Iterative uses O(1) memory.
+\end{tipbox}
+
+\question{Print the first $n$ numbers of the Fibonacci sequence.}
+
+\begin{lstlisting}[style=phpstyle]
+<?php
+function fibonacci(int $n): array {
+    $sequence = [];
+    for ($i = 0; $i < $n; $i++) {
+        if ($i === 0) $sequence[] = 0;
+        elseif ($i === 1) $sequence[] = 1;
+        else $sequence[] = $sequence[$i-1] + $sequence[$i-2];
+    }
+    return $sequence;
+}
+
+print_r(fibonacci(8));
+// Output: [0, 1, 1, 2, 3, 5, 8, 13]
+\end{lstlisting}
+
+\question{Count the number of vowels in a given string.}
+
+\begin{lstlisting}[style=phpstyle]
+<?php
+function countVowels(string $str): int {
+    $count = 0;
+    $vowels = ['a', 'e', 'i', 'o', 'u'];
+    $str = strtolower($str);
+    for ($i = 0; $i < strlen($str); $i++) {
+        if (in_array($str[$i], $vowels)) {
+            $count++;
+        }
+    }
+    return $count;
+}
+
+echo countVowels("Summit Alliance Port Limited"); // 9
+\end{lstlisting}
+
+\question{Implement Bubble Sort and explain its time complexity.}
+
+\begin{lstlisting}[style=phpstyle]
+<?php
+function bubbleSort(array $arr): array {
+    $n = count($arr);
+    for ($i = 0; $i < $n - 1; $i++) {
+        for ($j = 0; $j < $n - $i - 1; $j++) {
+            if ($arr[$j] > $arr[$j + 1]) {
+                // Swap
+                [$arr[$j], $arr[$j + 1]] = [$arr[$j + 1], $arr[$j]];
+            }
+        }
+    }
+    return $arr;
+}
+
+print_r(bubbleSort([64, 34, 25, 12, 22, 11, 90]));
+// Output: [11, 12, 22, 25, 34, 64, 90]
+\end{lstlisting}
+
+\begin{answerbox}
+\textbf{Time Complexity:}
+\begin{itemize}[noitemsep]
+  \item Worst/Average Case: \textbf{O(n\textsuperscript{2})} --- two nested loops
+  \item Best Case: \textbf{O(n)} --- with optimization flag (already sorted)
+  \item Space Complexity: \textbf{O(1)} --- in-place sort
+\end{itemize}
+Bubble sort is simple to understand but inefficient for large datasets. Real-world systems use QuickSort (O(n log n) average) or PHP's built-in \texttt{sort()}.
+\end{answerbox}
+
+\question{OOP Design: Model a \texttt{Container} class for SAPL's system.}
+
+\begin{lstlisting}[style=phpstyle]
+<?php
+class Container {
+    private string $id;
+    private string $containerNumber;
+    private string $type;     // 'dry', 'reefer', 'open_top'
+    private string $status;   // 'available', 'loaded', 'in_transit', 'delivered'
+    private ?int   $clientId;
+
+    public function __construct(
+        string $id,
+        string $containerNumber,
+        string $type,
+        int $clientId = null
+    ) {
+        $this->id              = $id;
+        $this->containerNumber = $containerNumber;
+        $this->type            = $type;
+        $this->status          = 'available';
+        $this->clientId        = $clientId;
+    }
+
+    public function load(): void {
+        if ($this->status !== 'available') {
+            throw new RuntimeException("Container not available for loading.");
+        }
+        $this->status = 'loaded';
+    }
+
+    public function dispatch(): void {
+        if ($this->status !== 'loaded') {
+            throw new RuntimeException("Container must be loaded before dispatch.");
+        }
+        $this->status = 'in_transit';
+    }
+
+    public function deliver(): void {
+        $this->status = 'delivered';
+    }
+
+    public function getStatus(): string {
+        return $this->status;
+    }
+
+    public function getContainerNumber(): string {
+        return $this->containerNumber;
+    }
+
+    public function getType(): string {
+        return $this->type;
+    }
+}
+
+// Usage
+$c = new Container('1', 'MSCU123456', 'dry', clientId: 3);
+$c->load();
+echo $c->getStatus(); // loaded
+\end{lstlisting}
+
+\newpage
+
+%============================================================
+\section{PHP \& Laravel --- Written \& Viva}
+%============================================================
+
+\begin{sectionintro}{Note on Scope}
+Since PHP/Laravel is your stated stack, interviewers WILL probe this in depth.
+This section covers everything from framework basics to advanced patterns used in enterprise systems.
+\end{sectionintro}
+
+\subsection{PHP Fundamentals}
+
+\question{What is the difference between \texttt{==} and \texttt{===} in PHP?}
+
+\begin{answerbox}
+\textbf{Easy way to remember:}\\[4pt]
+\texttt{==} (double equals) = ``\textbf{Looks the same?}'' --- loose comparison, ignores data type.\\  
+\textit{Example:} \texttt{"1" == 1} is \texttt{true} because PHP converts the string ``1'' to the number 1 before comparing.\\[6pt]
+\texttt{===} (triple equals) = ``\textbf{Exactly the same? Same value AND same type?}'' --- strict comparison.\\  
+\textit{Example:} \texttt{"1" === 1} is \texttt{false} because one is a string and the other is an integer --- they are not the \textit{exact} same thing.\\[6pt]
+\textit{Tip:} Always use \texttt{===} in your code. The \texttt{==} comparison can cause hard-to-find bugs because PHP silently converts types. For example: \texttt{0 == "hello"} is \texttt{true} in PHP --- which is very unexpected!
+\end{answerbox}
+
+\question{What are PHP superglobals? Name five of them.}
+
+\begin{answerbox}
+Superglobals are \textbf{special built-in variables in PHP that are available everywhere} in your code --- inside functions, classes, any file. You don't need to pass them or import them.\\[6pt]
+\begin{itemize}[noitemsep]
+  \item \textbf{\$\_GET} --- Data from the URL. Example: \texttt{page.php?id=5} gives \texttt{\$\_GET['id']} = 5.
+  \item \textbf{\$\_POST} --- Data submitted via a form (the hidden way, not in URL).
+  \item \textbf{\$\_SESSION} --- Data remembered across multiple pages for one user (like ``who is logged in'').
+  \item \textbf{\$\_COOKIE} --- Small data stored in the user's browser (like ``remember me'' checkboxes).
+  \item \textbf{\$\_SERVER} --- Info about the server and request (user's IP address, page URL, etc.).
+\end{itemize}
+\textit{Note:} In Laravel, we use \texttt{\$request->input('name')} instead of \texttt{\$\_POST['name']} because it is safer and cleaner.
+\end{answerbox}
+
+\question{What is the difference between \texttt{include}, \texttt{require}, \texttt{include\_once}, and \texttt{require\_once}?}
+
+\begin{answerbox}
+All four bring another PHP file into the current file. The difference is \textbf{what happens when the file is not found} and \textbf{whether duplicates are allowed}:\\[6pt]
+\begin{itemize}[noitemsep]
+  \item \textbf{include:} File not found? Just show a \textbf{small warning} and keep running. Like a ``nice to have'' file.
+  \item \textbf{require:} File not found? \textbf{Stop everything}, show fatal error. Used for files the program cannot work without.
+  \item \textbf{include\_once:} Same as include, but if the same file was already included before, \textbf{skip it} (don't include twice).
+  \item \textbf{require\_once:} Same as require, but also skips if already included. \textbf{Most commonly used for class files} because including a class definition twice causes a fatal error.
+\end{itemize}
+\textit{Simple rule:} For class/function files, always use \texttt{require\_once}.
+\end{answerbox}
+
+\subsection{Laravel Fundamentals}
+
+\question{Explain the MVC pattern. Trace a request through Laravel's MVC from browser to response.}
+
+\begin{answerbox}
+\textbf{MVC = Model, View, Controller.} Think of a restaurant:\\[4pt]
+\begin{itemize}[noitemsep]
+  \item \textbf{Model} = The kitchen. It gets the food (data) from storage (database) and prepares it.
+  \item \textbf{View} = The plate that arrives at the customer's table. It is the HTML page the user sees.
+  \item \textbf{Controller} = The waiter. It takes the customer's order (HTTP request), goes to the kitchen (Model), and brings back the plate (View).
+\end{itemize}
+
+\textbf{What happens when you visit \texttt{/shipments} in Laravel:}
+\begin{enumerate}[noitemsep, label=\arabic*.]
+  \item User types the URL --- browser sends a request to Laravel.
+  \item \texttt{public/index.php} wakes up the Laravel app.
+  \item \textbf{Router} reads \texttt{routes/web.php}: ``Oh, \texttt{/shipments} goes to \texttt{ShipmentController}.''
+  \item \textbf{Middleware} checks: is the user logged in? Is the request safe?
+  \item \textbf{Controller} runs (the waiter takes the order): calls \texttt{Shipment::all()} to get data from the database.
+  \item \textbf{Model} (Eloquent) fetches rows from the MySQL \texttt{shipments} table.
+  \item Controller passes the data to the \textbf{View}: \texttt{view('shipments.index', compact('shipments'))}.
+  \item \textbf{Blade} (the view template) turns the data into an HTML page.
+  \item Laravel sends the HTML back to the browser --- the user sees the shipments list.
+\end{enumerate}
+\end{answerbox}
+
+\question{What is Eloquent ORM? How does it differ from writing raw SQL?}
+
+\begin{answerbox}
+Eloquent is Laravel's tool that lets you \textbf{talk to the database using PHP code instead of writing SQL manually}.\\[4pt]
+\textit{Analogy:} Instead of writing a formal letter in SQL grammar, Eloquent lets you speak normally in PHP.\\[6pt]
+\textbf{Raw SQL way (like writing the formal letter):}
+\begin{lstlisting}[style=phpstyle, numbers=none]
+$results = DB::select('SELECT * FROM shipments WHERE status = ?', ['pending']);
+\end{lstlisting}
+\textbf{Eloquent way (like talking naturally):}
+\begin{lstlisting}[style=phpstyle, numbers=none]
+$results = Shipment::where('status', 'pending')->get();
+\end{lstlisting}
+\textbf{Why Eloquent is better for a trainee:} It automatically prevents SQL injection, handles relationships (e.g., \texttt{\$shipment->container->client->name}), and is much easier to read and maintain.
+\end{answerbox}
+
+\question{What is the N+1 query problem in Eloquent? How do you solve it?}
+
+\begin{answerbox}
+\textbf{Simple story:} You go to a shop and ask ``How many items do you have?'' --- 1 question. The shopkeeper gives you a list of 100 items. Then you ask a separate question for each item: ``What is item 1's price?'', ``What is item 2's price?''... 100 more questions. That is 101 questions total --- very slow!\\[6pt]
+In Eloquent, the same thing happens:\\[4pt]
+\textbf{Bad (101 queries for 100 shipments):}
+\begin{lstlisting}[style=phpstyle, numbers=none]
+$shipments = Shipment::all(); // 1 query: get all shipments
+foreach ($shipments as $shipment) {
+    echo $shipment->container->container_number;
+    // Runs 1 DB query PER shipment to get container = 100 more queries!
+}
+\end{lstlisting}
+
+\textbf{Fix --- Eager Loading with \texttt{with()} (only 2 queries total):}
+\begin{lstlisting}[style=phpstyle, numbers=none]
+$shipments = Shipment::with('container')->get();
+// Laravel runs: 1 query for shipments + 1 query for ALL containers at once
+foreach ($shipments as $shipment) {
+    echo $shipment->container->container_number; // No extra query - data already loaded!
+}
+\end{lstlisting}
+\textbf{Result:} 2 queries instead of 101. Much faster in a real system!
+\end{answerbox}
+
+\question{What is a Laravel Migration? Why is it essential for team development?}
+
+\begin{answerbox}
+\textbf{Simple analogy:} Migrations are like \textbf{version history for your database tables} --- just like Git saves the history of your code, migrations save the history of your database structure.\\[6pt]
+Without migrations: If you manually add a column in your local database, your teammate's database doesn't have it. The project breaks on their machine.\\[4pt]
+With migrations: Everyone runs \texttt{php artisan migrate} and the database updates itself automatically on any machine.\\[6pt]
+\textbf{Example migration:}
+\begin{lstlisting}[style=phpstyle, numbers=none]
+Schema::create('shipments', function (Blueprint $table) {
+    $table->id();
+    $table->foreignId('container_id')->constrained();
+    $table->enum('direction', ['import', 'export']);
+    $table->enum('status', ['pending', 'processing', 'completed'])
+          ->default('pending');
+    $table->timestamps();
+});
+\end{lstlisting}
+\textbf{Key commands:}\\  \texttt{php artisan migrate} --- run new migrations\\  \texttt{php artisan migrate:rollback} --- undo last migration\\  \texttt{php artisan migrate:fresh --seed} --- delete all and start fresh
+\end{answerbox}
+
+\question{Write a complete Eloquent model with a \texttt{hasMany} relationship for the SAPL schema.}
+
+\begin{lstlisting}[style=phpstyle, caption=Client and Shipment models with relationships]
+<?php
+// app/Models/Client.php
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+
+class Client extends Model {
+    protected $fillable = ['name', 'type'];
+
+    // One client has many containers
+    public function containers(): HasMany {
+        return $this->hasMany(Container::class);
+    }
+}
+
+// app/Models/Container.php
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+
+class Container extends Model {
+    protected $fillable = ['container_number', 'type', 'client_id'];
+
+    // Each container belongs to one client
+    public function client(): BelongsTo {
+        return $this->belongsTo(Client::class);
+    }
+
+    // Each container has many shipments
+    public function shipments(): HasMany {
+        return $this->hasMany(Shipment::class);
+    }
+}
+
+// Usage:
+$client = Client::with('containers.shipments')->find(1);
+foreach ($client->containers as $container) {
+    echo $container->container_number;
+    echo $container->shipments->count();
+}
+\end{lstlisting}
+
+\question{Write a RESTful route + controller method to store a new shipment with validation.}
+
+\begin{lstlisting}[style=phpstyle, caption=RESTful Route and Controller with Validation]
+<?php
+// routes/web.php
+use App\Http\Controllers\ShipmentController;
+
+Route::resource('shipments', ShipmentController::class);
+// This generates: index, create, store, show, edit, update, destroy
+
+// ----------------------------------------------------------------
+// app/Http/Controllers/ShipmentController.php
+namespace App\Http\Controllers;
+
+use App\Models\Shipment;
+use Illuminate\Http\Request;
+use Illuminate\Http\RedirectResponse;
+
+class ShipmentController extends Controller {
+
+    public function store(Request $request): RedirectResponse {
+        // 1. Validate incoming data
+        $validated = $request->validate([
+            'container_id' => 'required|integer|exists:containers,id',
+            'direction'    => 'required|in:import,export',
+            'status'       => 'nullable|in:pending,processing,completed',
+        ]);
+
+        // 2. Create the record
+        $shipment = Shipment::create($validated);
+
+        // 3. Redirect with success message
+        return redirect()
+            ->route('shipments.show', $shipment->id)
+            ->with('success', 'Shipment created successfully.');
+    }
+}
+\end{lstlisting}
+
+\question{What is Middleware in Laravel? Give two real-world use cases.}
+
+\begin{answerbox}
+\textbf{Simple analogy:} Middleware is like a \textbf{security guard at the entrance of a building}. Before you can enter (reach the controller), you must pass the guard's checks.\\[6pt]
+\textbf{Real use case 1 --- ``Are you logged in?'':}
+\begin{lstlisting}[style=phpstyle, numbers=none]
+Route::middleware(['auth'])->group(function () {
+    Route::get('/dashboard', [DashboardController::class, 'index']);
+});
+// If not logged in, guard stops you and sends you to the login page.
+\end{lstlisting}
+
+\textbf{Real use case 2 --- ``Are you an admin?'':}
+\begin{lstlisting}[style=phpstyle, numbers=none]
+Route::middleware(['auth', 'role:admin'])->group(function () {
+    Route::get('/admin/reports', [ReportController::class, 'index']);
+});
+// Even if logged in, only admins can enter. Others get 403 Forbidden.
+\end{lstlisting}
+
+You can make your own: \texttt{php artisan make:middleware CheckUserRole}
+\end{answerbox}
+
+\question{What is soft delete in Laravel? Why use it instead of permanent deletion?}
+
+\begin{answerbox}
+\textbf{Simple analogy:} Instead of throwing a document in the bin, you put it in a \textbf{``Deleted'' folder}. It looks gone, but you can still recover it if needed.\\[6pt]
+In Laravel, soft delete just \textbf{fills in a \texttt{deleted\_at} date} on the row instead of removing it. When you query, Laravel automatically ignores rows with a \texttt{deleted\_at} date.\\[4pt]
+\textbf{Why use it at SAPL?} If a manager accidentally deletes a shipment record, soft delete means you can restore it. Also, financial records may legally need to be kept for years.\\[6pt]
+\begin{lstlisting}[style=phpstyle, numbers=none]
+use Illuminate\Database\Eloquent\SoftDeletes;
+class Shipment extends Model {
+    use SoftDeletes; // Just add this one line!
+}
+
+Shipment::find(5)->delete();      // Fills deleted_at - looks deleted
+Shipment::all();                  // Does NOT include deleted records (auto)
+Shipment::withTrashed()->get();   // Include soft-deleted records too
+Shipment::find(5)->restore();     // Undo - clears deleted_at
+Shipment::find(5)->forceDelete(); // Actually delete from DB permanently
+\end{lstlisting}
+\end{answerbox}
+
+\question{What is the difference between \texttt{get()} and \texttt{first()} in Eloquent?}
+
+\begin{answerbox}
+\textbf{Easy way to remember:}\\[4pt]
+\texttt{get()} = ``Give me \textbf{all} the matching records'' --- returns a \textbf{list (Collection)}, even if only 1 matches.\\  
+\textit{Like asking:} ``Give me all pending shipments'' --- you get a list back.\\[6pt]
+\texttt{first()} = ``Give me just \textbf{the first one} you find'' --- returns \textbf{one record} (or \texttt{null} if nothing found).\\  
+\textit{Like asking:} ``Give me the shipment with ID 5'' --- you get one object back.\\[6pt]
+\begin{lstlisting}[style=phpstyle, numbers=none]
+$shipments = Shipment::where('status', 'pending')->get();
+// Returns a list - loop through it with foreach
+
+$shipment = Shipment::where('id', 5)->first();
+// Returns ONE shipment object, or null if not found
+
+$shipment = Shipment::findOrFail(5);
+// Same as first() but throws an error (404 page) if not found - great for APIs
+\end{lstlisting}
+\end{answerbox}
+
+\question{What is CSRF protection in Laravel? How does it work?}
+
+\begin{answerbox}
+\textbf{Simple story:} You are logged into your bank website. A hacker creates a fake page that has a hidden form which secretly submits ``Transfer BDT 50,000 to Hacker'' to your bank's server. Your browser is already logged in, so it sends the request --- and the bank processes it! That is a CSRF attack.\\[6pt]
+\textbf{Laravel's fix:} When you open a form, Laravel gives your browser a secret \textbf{token (like a password for that session)}. Only your real form has this token. When you submit, Laravel checks: ``Did this request come with the correct token?'' The hacker's fake form doesn't have the token, so it gets rejected.\\[6pt]
+\begin{lstlisting}[style=phpstyle, numbers=none]
+<form method="POST" action="/shipments">
+    @csrf  {{-- This adds a hidden token input automatically --}}
+    <!-- your form fields -->
+</form>
+\end{lstlisting}
+If the token is missing or wrong, Laravel returns a \textbf{419 Page Expired} error.
+\end{answerbox}
+
+\question{What are Seeders and Factories in Laravel? How are they used together?}
+
+\begin{answerbox}
+\begin{itemize}[noitemsep]
+  \item \textbf{Factory:} Defines how to generate fake model data using Faker library. Blueprint for test data.
+  \item \textbf{Seeder:} Runs factories (or manual inserts) to populate the database with sample data.
+\end{itemize}
+\begin{lstlisting}[style=phpstyle, numbers=none]
+// ContainerFactory.php
+$factory->define(Container::class, function (Faker $faker) {
+    return [
+        'container_number' => strtoupper($faker->bothify('????######')),
+        'type'   => $faker->randomElement(['dry', 'reefer']),
+        'client_id' => Client::factory(),
+    ];
+});
+
+// DatabaseSeeder.php
+public function run(): void {
+    Container::factory(100)->create(); // Creates 100 fake containers
+}
+
+// Run: php artisan db:seed
+\end{lstlisting}
+\end{answerbox}
+
+\question{List and explain 8 essential Artisan commands every Laravel developer should know.}
+
+\begin{answerbox}
+\begin{tabular}{>{\ttfamily\footnotesize}p{6.5cm}p{6cm}}
+  \toprule
+  \normalfont\bfseries Command & \normalfont\bfseries Purpose \\
+  \midrule
+  php artisan serve & Start local development server \\
+  php artisan make:model Shipment -m & Create model + migration \\
+  php artisan make:controller ShipmentController & Create controller \\
+  php artisan migrate & Run pending migrations \\
+  php artisan migrate:rollback & Undo last migration batch \\
+  php artisan migrate:fresh --seed & Drop all tables, re-migrate, and seed \\
+  php artisan db:seed & Run all seeders \\
+  php artisan route:list & List all registered routes \\
+  php artisan cache:clear & Clear application cache \\
+  php artisan config:clear & Clear configuration cache \\
+  php artisan queue:work & Start processing background jobs \\
+  php artisan down / up & Maintenance mode on / off \\
+  \bottomrule
+\end{tabular}
+\end{answerbox}
+
+\newpage
+
+%============================================================
+\section{Security \& Software Engineering Best Practices}
+%============================================================
+
+\question{What is SQL Injection? How does Laravel/Eloquent protect against it?}
+
+\begin{answerbox}
+SQL Injection is an attack where malicious SQL code is inserted into user input to manipulate a database query.
+
+\textbf{Vulnerable code (raw PHP):}
+\begin{lstlisting}[style=phpstyle, numbers=none]
+// NEVER DO THIS:
+$query = "SELECT * FROM users WHERE name = '" . $_GET['name'] . "'";
+// User inputs: ' OR '1'='1 -- destroys the query
+\end{lstlisting}
+
+\textbf{Laravel protection:}
+\begin{itemize}[noitemsep]
+  \item Eloquent uses \textbf{PDO prepared statements} with bound parameters automatically
+  \item \texttt{where('name', \$input)} NEVER concatenates raw input into SQL
+  \item If using raw queries, always use parameter binding: \texttt{DB::select('SELECT * FROM users WHERE id = ?', [\$id])}
+\end{itemize}
+\end{answerbox}
+
+\question{What is XSS (Cross-Site Scripting)? How does Laravel's Blade prevent it?}
+
+\begin{answerbox}
+\textbf{Simple story:} A user posts a comment on your website:\\  \texttt{<script>alert('Your account is hacked!');</script>}\\  If you just display what the user typed directly on the page, every visitor will see a popup (or worse --- the script can steal their login cookies). That is XSS.\\[6pt]
+\textbf{Laravel's Blade fix:}\\  When you use \texttt{\{\{ \$comment \}\}} in a Blade view, Laravel automatically \textbf{converts the dangerous characters} so the browser shows them as text, not as code:\\  \texttt{<script>} becomes \texttt{\&lt;script\&gt;} --- the browser just displays it, doesn't run it.\\[6pt]
+\textit{Rule:} Always use \texttt{\{\{ \}\}} in Blade. Only use \texttt{\{!! !!\}} when you are 100\% sure the content is safe (like HTML you wrote yourself).
+\end{answerbox}
+
+\question{What is the DRY principle? Give a before/after example in PHP.}
+
+\begin{answerbox}
+\textbf{DRY = Don't Repeat Yourself.}\\  
+Simple meaning: If you write the same code in more than one place, when you need to change it, you have to change it in every place --- and you'll probably forget one. Put it in one place, use it everywhere.\\[6pt]
+\textbf{Real-life analogy:} If a company's address is written on every employee's business card \textbf{manually}, when the office moves, someone has to update 500 cards. But if all cards print from one master record, you change it once.\\[6pt]
+\textbf{Violation (same validation in two places):}
+\begin{lstlisting}[style=phpstyle, numbers=none]
+// In ShipmentController:
+$request->validate(['container_id' => 'required|exists:containers,id']);
+// Exact same code also in BillingController - if rules change, update 2 files!
+\end{lstlisting}
+
+\textbf{DRY Fix (one place, reuse everywhere):}
+\begin{lstlisting}[style=phpstyle, numbers=none]
+// One StoreShipmentRequest class holds all the rules
+class StoreShipmentRequest extends FormRequest {
+    public function rules(): array {
+        return ['container_id' => 'required|exists:containers,id'];
+    }
+}
+// Both controllers just use: store(StoreShipmentRequest $request)
+\end{lstlisting}
+\end{answerbox}
+
+\question{What is clean code? Name 5 characteristics of clean code.}
+
+\begin{answerbox}
+\textbf{Clean code} is code that any developer (including yourself 6 months later) can \textbf{read and understand easily --- like a well-written story, not a puzzle}.\\[6pt]
+\textbf{5 simple characteristics:}
+\begin{enumerate}[noitemsep]
+  \item \textbf{Good names:} A variable called \texttt{\$s} tells you nothing. \texttt{\$containerStatus} tells you exactly what it holds. Name things like you are explaining to a friend.
+  \item \textbf{Short functions:} Each function should do \textbf{one thing only}. If a function is 100 lines long, it's probably doing too many things.
+  \item \textbf{No magic numbers:} Instead of writing \texttt{if (count > 6000)}, write \texttt{MAX\_CONTAINERS = 6000} and \texttt{if (count > MAX\_CONTAINERS)}. Now the number has a name and meaning.
+  \item \textbf{No leftover/dead code:} Delete commented-out code and functions that are never called. Old code just confuses the reader.
+  \item \textbf{Consistent style:} Use the same indentation, same naming style (camelCase vs snake\_case), same patterns throughout the whole project.
+\end{enumerate}
+\end{answerbox}
+
+\question{How do you debug an issue in Laravel you have never seen before?}
+
+\begin{answerbox}
+\textbf{Simple answer:} Stay calm, read, and narrow down the problem step by step.
+\begin{enumerate}[noitemsep]
+  \item \textbf{Read the error message} --- Laravel shows the file, line number, and a description. Start there.
+  \item \textbf{Check the log file} --- Open \texttt{storage/logs/laravel.log}. It records all errors in detail.
+  \item \textbf{Use \texttt{dd()} to stop and inspect} --- Put \texttt{dd(\$variable)} anywhere to see what the value is at that point. Like adding a camera at a checkpoint.
+  \item \textbf{Shrink the problem} --- Remove or comment out code piece by piece until the bug disappears. The last thing you removed is the culprit.
+  \item \textbf{Search the error text} --- Copy the error message and search Google or Stack Overflow. Someone has almost certainly had the same problem.
+  \item \textbf{Check your queries} --- Use \texttt{DB::enableQueryLog()} to see exactly what SQL Laravel is sending to the database.
+  \item \textbf{Ask a senior} --- If you've spent 30 minutes and are still stuck, it's professional to ask. Show what you've tried first.
+\end{enumerate}
+\end{answerbox}
+
+\question{What is the difference between authentication and authorisation?}
+
+\begin{answerbox}
+\textbf{Simple story:} You go to an office building.\\[4pt]
+\textbf{Authentication} = The security guard checks your ID card: ``\textbf{Who are you?}'' You are verified as an employee. You get inside.\\[4pt]
+\textbf{Authorisation} = Inside the building, you try to enter the Finance Room. Another guard checks: ``\textbf{Are you allowed in this room?}'' You are a junior developer, not a finance person --- access denied.\\[6pt]
+\textit{So:}\\  Authentication = proving your identity (login with password).\\  Authorisation = checking your permissions (can you see billing data?).\\[4pt]
+In Laravel: \texttt{auth} middleware does authentication. \texttt{Gates} and \texttt{Policies} do authorisation.
+\end{answerbox}
+
+\newpage
+
+%============================================================
+\section{HR, Behavioural \& Situational Questions}
+%============================================================
+
+\begin{sectionintro}{Strategy}
+Use the \textbf{STAR format} for behavioural answers: \textbf{S}ituation, \textbf{T}ask, \textbf{A}ction, \textbf{R}esult.
+Keep answers to 60--90 seconds. Be honest, specific, and connect experiences to the role.
+\end{sectionintro}
+
+\question{Tell me about yourself.}
+
+\begin{answerbox}
+\textit{Structure: Education $\to$ Key skills $\to$ Projects $\to$ Why this role}
+
+\textit{Template:} ``I recently completed my Bachelor's in Computer Science from [University]. During my studies I built strong foundations in OOP, data structures, and database design, and also developed hands-on skills in PHP and the Laravel framework through [academic project / personal project]. I built a [describe your project briefly], which taught me [relevant skill]. I am particularly interested in SAPL because I want to apply my skills in an environment where software has direct, real-world impact --- managing the logistics backbone of Bangladesh's export industry.''
+\end{answerbox}
+
+\question{Why do you want to join SAPL specifically, rather than a pure software company?}
+
+\begin{answerbox}
+\textit{Key points to make:}
+\begin{itemize}[noitemsep]
+  \item SAPL handles 22\%+ of Bangladesh's exports --- software here affects the national economy
+  \item The 4-month structured training under senior engineers is a rare, high-quality mentorship opportunity
+  \item Building systems for a publicly listed, regulated company teaches enterprise standards early
+  \item You want to solve real operational problems, not just build another web app
+  \item Opportunity to grow into a full-time Software Engineer within a stable, reputable company
+\end{itemize}
+\end{answerbox}
+
+\question{You are assigned to a task using a framework/language you have never used before. What do you do?}
+
+\begin{answerbox}
+``First, I would study the official documentation starting with the quickstart guide --- official docs are always the most reliable source. I would then look for beginner projects or tutorials to build a small working example as quickly as possible, as I learn best by doing. While building, I would note confusing concepts and search for specific solutions. I would also ask my senior developer for guidance on internal coding standards and whether there are existing examples in the codebase I can reference. I would not wait until I am fully confident before producing something --- I would share my progress early for feedback.''
+\end{answerbox}
+
+\question{Describe a project you built during university and the key lessons learned.}
+
+\begin{answerbox}
+\textit{Structure for your answer:}
+\begin{itemize}[noitemsep]
+  \item \textbf{What:} What did you build? (e.g., ``A student attendance management system using Laravel and MySQL'')
+  \item \textbf{Challenge:} What was the hardest technical problem? (e.g., ``Designing the database schema for many-to-many class-student relationships'')
+  \item \textbf{Action:} How did you solve it?
+  \item \textbf{Lesson:} What did you learn? (e.g., ``The importance of normalisation and writing clean migration files'')
+\end{itemize}
+\textit{Tip:} Connect the lesson to SAPL's domain. ``This experience taught me how critical data integrity is --- something I can see is equally vital in a system tracking thousands of containers daily at SAPL.''
+\end{answerbox}
+
+\question{What is your greatest technical weakness? How are you addressing it?}
+
+\begin{answerbox}
+\textit{Be honest but strategic --- name a real weakness, then show growth:}
+
+``My weakest area is writing automated tests. During university I mostly tested manually. I have started addressing this by learning PHPUnit and Laravel's testing helpers --- I recently wrote my first set of feature tests for a CRUD module and found it significantly improved my confidence in making changes. I plan to continue building this skill, especially since test coverage is critical for enterprise systems.''
+\end{answerbox}
+
+\question{How do you handle critical feedback from a senior developer?}
+
+\begin{answerbox}
+``I welcome critical feedback as the fastest way to improve. When I receive it, I listen fully without interrupting, make sure I understand exactly what the issue is, and ask clarifying questions if needed. I then correct the issue and reflect on why I made that mistake so I don't repeat it. I see senior developers' corrections as knowledge transfer --- each piece of feedback is something I don't have to learn the hard way later.''
+\end{answerbox}
+
+\question{Where do you see yourself after the 4-month training period?}
+
+\begin{answerbox}
+``My priority during the training is to absorb as much as possible --- understand SAPL's systems, codebase conventions, and domain requirements. By the end of the training I want to be capable of independently taking on a feature from requirements to deployment under guidance. After converting to a full-time Software Engineer, I aim to contribute to building more effective container management or client-facing tools. In 2--3 years, I want to be a developer who can mentor the next round of trainees.''
+\end{answerbox}
+
+\question{Describe a situation where you had to work under a tight deadline. What did you do?}
+
+\begin{answerbox}
+\textit{Use STAR format:}
+\begin{itemize}[noitemsep]
+  \item \textbf{Situation:} University final project submission due in 48 hours; one team member became unavailable
+  \item \textbf{Task:} Complete their module (database layer) in addition to your own (API layer)
+  \item \textbf{Action:} Prioritised the minimum viable features, skipped optional enhancements, focused on getting core functionality working; communicated status to team members
+  \item \textbf{Result:} Submitted on time with 80\% of planned features; the project passed; learned to build buffer time into personal plans
+\end{itemize}
+\end{answerbox}
+
+\question{How would software help solve a real operational problem at SAPL?}
+
+\begin{answerbox}
+\textit{This tests both domain awareness and engineering mindset:}
+
+``One real problem at a facility like SAPL is yard congestion --- knowing exactly where each container is at any moment. A smart \textbf{Yard Management System} with real-time status updates, a digital map of container positions, and automated slot assignment when a new container arrives could reduce the time workers spend manually locating containers. If integrated with the client portal, shipping agents could check container status online without calling SAPL staff, reducing workload and improving client service. This directly connects software engineering to SAPL's business goal of improving turnaround times.''
+\end{answerbox}
+
+\question{If you found a critical bug in production on your first week, what would you do?}
+
+\begin{answerbox}
+\begin{enumerate}[noitemsep]
+  \item \textbf{Do NOT try to fix it alone in production} on your first week
+  \item \textbf{Immediately report} to your senior developer or team lead with full details: what the bug is, what it affects, and when it appeared
+  \item \textbf{Document} the error: screenshots, log file entries, steps to reproduce
+  \item \textbf{Assist} in fixing it under guidance --- this is a learning opportunity, not a punishment
+  \item \textbf{Ask how} such bugs are tracked and prevented (e.g., issue tracker, deployment checklist)
+\end{enumerate}
+The key is transparency and fast escalation --- not panic, not silence.
+\end{answerbox}
+
+\question{Why should we hire YOU over other fresh graduates applying for this role?}
+
+\begin{answerbox}
+\textit{This is your pitch. Tailor it using your specific strengths:}
+
+``Beyond the CS fundamentals every graduate has, I bring [specific advantage --- e.g., a working Laravel project, familiarity with MySQL schema design, or experience building a full CRUD application]. I have also taken the time to research SAPL's business --- I understand you are not looking for someone who already knows everything, but someone who can learn fast and contribute effectively under guidance. I am motivated by building systems that have real consequences --- and SAPL's scale, serving global shipping lines and helping Bangladesh's garments export sector, is exactly the kind of impact I want to support through software.''
+\end{answerbox}
+
+\newpage
+
+%============================================================
+\section*{Quick Reference: Key Numbers \& Facts}
+\addcontentsline{toc}{section}{Quick Reference: Key Numbers \& Facts}
+%============================================================
+
+\begin{tcolorbox}[colback=saplblue!8, colframe=saplblue, title=SAPL --- Facts Every Candidate Must Know, breakable]
+\begin{multicols}{2}
+\begin{itemize}[noitemsep, leftmargin=*]
+  \item Founded: December 6, 2003 (Chattogram)
+  \item Listed: DSE + CSE, October 16, 2008
+  \item Export market share: $\sim$22.5\%
+  \item Import handling: $\sim$10.5\%
+  \item Chattogram facility: $\sim$45 acres
+  \item Warehouse space: 511,000 sq ft
+  \item Container storage: $\sim$6,000 at any time
+  \item Reefer plug-points: 100 simultaneous
+  \item River Terminal: Muktarpur, Munshiganj (15.19 acres)
+  \item River: Dhaleshwari
+  \item India operations: Kolkata Garden Reach + Patna
+  \item Generators: 550 KVA, 320 KVA, 220 KVA
+  \item Certifications: GSV, ISPS, VGM
+  \item Biggest FF client: DAMCO (60\%), Kuehne+Nagel (85\%), APL Logistics (80\%)
+  \item Stipend: BDT 10,000/month
+  \item Training period: 4 months
+  \item Conversion: Full-time Software Engineer after training
+\end{itemize}
+\end{multicols}
+\end{tcolorbox}
+
+\vspace{10pt}
+
+\begin{tcolorbox}[colback=saplgold!10, colframe=saplgold, title=Interview Day Checklist, breakable]
+\begin{itemize}[noitemsep]
+  \item[$\square$] Practice company introduction (2 sentences, confident)
+  \item[$\square$] Memorise ICD and CFS definitions clearly
+  \item[$\square$] Rehearse OOP 4 pillars out loud with examples
+  \item[$\square$] Practice writing FizzBuzz and palindrome on paper without IDE
+  \item[$\square$] Write a JOIN query from memory on paper
+  \item[$\square$] Explain Laravel request lifecycle smoothly (10--15 sentences)
+  \item[$\square$] Know N+1 problem + eager loading fix by heart
+  \item[$\square$] Prepare 60-second ``Tell me about yourself''
+  \item[$\square$] Prepare your project description using STAR format
+  \item[$\square$] Print or review SAPL company profile from saplbd.com before the day
+\end{itemize}
+\end{tcolorbox}
+
+\vspace{10pt}
+
+\begin{center}
+{\large\bfseries\color{saplblue} Best of luck with your SAPL interview!}\\[6pt]
+{\normalsize\color{gray}
+  You are applying to be part of a company that connects Bangladesh to the world.\\
+  Walk in prepared, confident, and curious.
+}
+\end{center}
+
+%============================================================
+\end{document}
+%============================================================
